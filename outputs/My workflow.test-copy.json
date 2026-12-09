@@ -1,0 +1,516 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2352,
+        96
+      ],
+      "id": "b204c4e2-0ffb-407d-abb5-792d2206661b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "780429f0-e0b1-477e-ada8-85a57941dcf7",
+              "name": "student_name",
+              "value": "gay",
+              "type": "string"
+            },
+            {
+              "id": "2012e9be-1a91-4d88-b322-ac56b498731c",
+              "name": "question",
+              "value": "what coaching",
+              "type": "string"
+            },
+            {
+              "id": "de4e2774-5433-45a7-b4b3-6787e14e98d6",
+              "name": "langguage",
+              "value": "english",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2128,
+        96
+      ],
+      "id": "8560b1c0-fc4f-4ab1-8fbd-fcc3f067000d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f0534bf-28df-4dae-a84b-7b23bd9a32e0",
+              "name": "={{ \"Hello \" + $json.student_name + \"! Welcome to 7 Days Academy. How can we help you?\" }}",
+              "value": "Hello Rahul! Welcome to 7 Days Academy. We offer coaching and study facilities. How can we help you?",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1952,
+        96
+      ],
+      "id": "4be4a614-aa21-41e4-a906-c0722afd51de",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json.question}}",
+                    "rightValue": "course",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "f0f841bb-7ded-4002-afdc-56e385fc0654"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "673af03c-87c1-4932-9a6f-e043ac2b3376",
+                    "leftValue": "={{$json.question}}",
+                    "rightValue": "fee",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f97457cc-ec9d-4b68-b3ca-7dcbe24b83ea",
+                    "leftValue": "={{ $json.question }}",
+                    "rightValue": "study hall",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8d2e87b9-cc2c-444a-a2c9-a57921231ef1",
+                    "leftValue": "={{ $json.question }}",
+                    "rightValue": "coaching",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -1744,
+        64
+      ],
+      "id": "5077fd22-d861-4104-8b53-34b4340fe39b",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ca7aeab4-edcd-4944-b26f-22f26bc6dcbc",
+              "name": "reply",
+              "value": "We offer SI, Police Constable and Groups coaching at 7 Days Academy. Which course are you interested in?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1536,
+        -224
+      ],
+      "id": "76ed2eef-a905-48e8-add0-a7da253faff1",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "31b313b3-c0a8-4099-914f-de15dc5bf485",
+              "name": "reply",
+              "value": "Please contact 7 Days Academy for the latest course fee details. Our team can guide you.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1536,
+        -48
+      ],
+      "id": "50f4f794-d2fd-47e7-a454-67c528cd8066",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "241a2293-a46d-4fcb-93cc-b865b9c0c223",
+              "name": "reply",
+              "value": "We provide study halls. Please contact 7 Days Academy for more details and schedule.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1536,
+        96
+      ],
+      "id": "621b3648-8cbf-49aa-9766-f9468ce109c8",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "95887ab8-b482-43e9-aa67-cc92474f1146",
+              "name": "reply",
+              "value": "We provide SI coaching. Please contact 7 Days Academy for course details and schedule.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1536,
+        256
+      ],
+      "id": "3c81dd75-681b-42a6-ad5c-644e72d3ecd8",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f71a12a7-5d57-4cd3-b37b-88a69b1521a1",
+              "name": "reply",
+              "value": "Thanks for your message. Please ask about courses, fees, coaching, or the study hall.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1536,
+        416
+      ],
+      "id": "d6c3e7a4-9c11-4a1f-9ab9-1fc2c41c2e78",
+      "name": "Edit Fields Fallback"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "academy-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -1056,
+        -416
+      ],
+      "id": "64318a89-4586-4079-8aeb-07f37ef4f434",
+      "name": "Webhook",
+      "webhookId": "b225d3b6-8573-41f4-87e1-01a61fb5fd7c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2f4ebac-4ac5-4496-bfef-71428c638585",
+              "name": "question",
+          "value": "={{ String($json.body?.message ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1104,
+        192
+      ],
+      "id": "85e162a0-155d-4446-9205-ac3dd46f9280",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"reply\": $json.reply } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -736,
+        -128
+      ],
+      "id": "5327742b-7cb6-4b0a-b2ac-97c14efee25e",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Fallback": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "42c09b8d-271a-4285-837c-39e2723f25db",
+  "meta": {
+    "instanceId": "cf7faf2e44210b9cc988cdc5d17bce4d0371ec4428bcef77f2bd2e320f68ab6c"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

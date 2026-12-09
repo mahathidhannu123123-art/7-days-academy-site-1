@@ -1,0 +1,198 @@
+{
+  "name": "7 Days Academy - Student & Parent Query Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "academy-query-demo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [-880, 80],
+      "id": "1e03d6e2-ae1a-4c5f-84c4-9c3f18d6cb01",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body && typeof $json.body === 'object' ? $json.body : $json;\nconst message = typeof body.message === 'string' ? body.message.trim() : '';\nconst normalized = message.toLowerCase();\nconst studentName = typeof body.studentName === 'string' ? body.studentName.trim().slice(0, 120) : '';\nconst contactNumber = typeof body.contactNumber === 'string' ? body.contactNumber.trim().slice(0, 40) : '';\nconst interestedCourse = typeof body.interestedCourse === 'string' ? body.interestedCourse.trim().slice(0, 120) : '';\nconst preferredContactMethod = typeof body.preferredContactMethod === 'string' ? body.preferredContactMethod.trim().slice(0, 40) : '';\n\nlet category = 'unknown';\nif (/^(submit|send|save|enquir|contact me|call me|i am interested|interested)/.test(normalized) || studentName || contactNumber || interestedCourse || preferredContactMethod) {\n  category = 'enquiry';\n} else if (/\\b(si|sub[- ]?inspector|police constable|groups?)\\b/.test(normalized)) {\n  category = 'courses';\n} else if (/\\b(fee|fees|cost|price|pricing|admission fee)\\b/.test(normalized)) {\n  category = 'fees';\n} else if (/study[ -]?hall|digital library|reading room/.test(normalized)) {\n  category = 'study_hall';\n} else if (/coach|classes|preparation|training|course details/.test(normalized)) {\n  category = 'coaching';\n} else if (/timing|time|hours|schedule|open|close/.test(normalized)) {\n  category = 'timings';\n} else if (/^(hi|hello|hey|help|namaste|good morning|good afternoon|good evening)\\b/.test(normalized) || /\\b(where|location|address|contact|phone|about)\\b/.test(normalized)) {\n  category = 'general';\n}\n\nreturn [{ json: { message, normalized, category, studentName, contactNumber, interestedCourse, preferredContactMethod } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-640, 80],
+      "id": "28c64f35-0d3f-4cf3-b2a7-1dfd8c7d1202",
+      "name": "Normalize and Categorize"
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "courses", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "fees", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "study_hall", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "coaching", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "timings", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "general", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+                "conditions": [{ "leftValue": "={{ $json.category }}", "rightValue": "enquiry", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": { "fallbackOutput": "extra" }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [-384, 80],
+      "id": "ee8e7f92-05b0-4f1c-904b-6d1eecbff703",
+      "name": "Route Query Category"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c01", "name": "reply", "value": "We offer SI preparation, Police Constable preparation and Groups exam preparation. If you are interested, you can submit an enquiry for owner confirmation of current details.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c02", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, -240],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a01",
+      "name": "Courses Response"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c03", "name": "reply", "value": "Fee amounts are not published in this demo. Please submit an enquiry so the owner can confirm the latest fee information.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c04", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, -112],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a02",
+      "name": "Fees Response"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c05", "name": "reply", "value": "Study hall and offline digital library are publicly listed by 7 Days Academy. Please submit an enquiry for current availability and details, subject to owner confirmation.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c06", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, 16],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a03",
+      "name": "Study Hall Response"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c07", "name": "reply", "value": "We can help with coaching details for SI, Police Constable and Groups preparation. Please submit an enquiry for the owner to confirm current details.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c08", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, 144],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a04",
+      "name": "Coaching Response"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c09", "name": "reply", "value": "Class timings are not published in this demo. Please submit an enquiry so the owner can confirm the current schedule.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c10", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, 272],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a05",
+      "name": "Timings Response"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c11", "name": "reply", "value": "Hello. I can help with courses, fees, coaching details, study hall, timings, or an enquiry for owner review.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c12", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, 400],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a06",
+      "name": "General Response"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $json;\nconst required = ['studentName', 'contactNumber', 'interestedCourse', 'preferredContactMethod'];\nconst missing = required.filter((key) => !data[key]);\nif (missing.length) {\n  return [{ json: { reply: 'I can pass your enquiry to the academy owner. Please provide your student name, contact number, interested course (SI, Police Constable, or Groups), and preferred contact method.', status: 'success', needsForm: true } }];\n}\n\nconst store = $getWorkflowStaticData('global');\nif (!Array.isArray(store.ownerReviewQueue)) store.ownerReviewQueue = [];\nstore.ownerReviewQueue.push({\n  submittedAt: new Date().toISOString(),\n  studentName: data.studentName,\n  contactNumber: data.contactNumber,\n  interestedCourse: data.interestedCourse,\n  preferredContactMethod: data.preferredContactMethod,\n  status: 'pending_owner_review',\n  source: 'academy-query-demo'\n});\n\nreturn [{ json: { reply: 'Thanks. Your enquiry has been added to the owner-review queue. The academy team can review your preferred contact method and get back to you.', status: 'success', queueStatus: 'pending_owner_review' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-96, 528],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a07",
+      "name": "Add Enquiry to Owner Review Queue"
+    },
+    {
+      "parameters": { "assignments": { "assignments": [{ "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c13", "name": "reply", "value": "I’m not sure I understood that. Please ask about courses, fees, coaching details, study hall, timings, or submit an enquiry.", "type": "string" }, { "id": "c1f86510-9b0a-4d53-b1b1-9f0d7ddc6c14", "name": "status", "value": "success", "type": "string" }] }, "options": {} },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-96, 656],
+      "id": "6cb0c8b1-5dd8-41fc-a684-77f330c08a08",
+      "name": "Unknown Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { reply: $json.reply, status: $json.status || 'success' } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [208, 208],
+      "id": "3b6e39cf-a4cb-4f02-b22b-391b9cbf8b01",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Normalize and Categorize", "type": "main", "index": 0 }]] },
+    "Normalize and Categorize": { "main": [[{ "node": "Route Query Category", "type": "main", "index": 0 }]] },
+    "Route Query Category": {
+      "main": [
+        [{ "node": "Courses Response", "type": "main", "index": 0 }],
+        [{ "node": "Fees Response", "type": "main", "index": 0 }],
+        [{ "node": "Study Hall Response", "type": "main", "index": 0 }],
+        [{ "node": "Coaching Response", "type": "main", "index": 0 }],
+        [{ "node": "Timings Response", "type": "main", "index": 0 }],
+        [{ "node": "General Response", "type": "main", "index": 0 }],
+        [{ "node": "Add Enquiry to Owner Review Queue", "type": "main", "index": 0 }],
+        [{ "node": "Unknown Response", "type": "main", "index": 0 }]
+      ]
+    },
+    "Courses Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Fees Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Study Hall Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Coaching Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Timings Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "General Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Add Enquiry to Owner Review Queue": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Unknown Response": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "binaryMode": "separate" },
+  "tags": []
+}
